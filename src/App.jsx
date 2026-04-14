@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 
 const App = () => {
   const [cart, setCart] = useState([]);
@@ -6,6 +6,7 @@ const App = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
+  const cartIdCounter = useRef(0);
 
   const products = [
     {
@@ -59,7 +60,8 @@ const App = () => {
       alert("يرجى اختيار حجم.");
       return;
     }
-    setCart([...cart, { ...product, color: selectedColor, size: selectedSize }]);
+    cartIdCounter.current += 1;
+    setCart([...cart, { ...product, cartItemId: cartIdCounter.current, color: selectedColor, size: selectedSize }]);
     alert("تم إضافة المنتج إلى السلة!");
     setSelectedProduct(null);
     setSelectedColor('');
@@ -171,8 +173,8 @@ const App = () => {
               </div>
             ) : (
               <div className="space-y-6">
-                {cart.map((item, index) => (
-                  <div key={index} className="bg-white p-4 rounded-lg shadow-md flex items-center">
+                {cart.map((item) => (
+                  <div key={item.cartItemId} className="bg-white p-4 rounded-lg shadow-md flex items-center">
                     <img src={item.images[0]} alt={item.name} className="w-20 h-20 object-cover rounded" />
                     <div className="mr-4 flex-grow">
                       <h4 className="font-semibold">{item.name}</h4>

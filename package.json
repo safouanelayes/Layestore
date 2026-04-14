@@ -1,0 +1,13 @@
+{
+  "name": "layestore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Layestore — e-commerce storefront",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "scripts": {
+    "audit": "npm audit"
+  }
+}
